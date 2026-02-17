@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stefanny Vélez — CV | Técnica en RRHH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent-title: #0e6e55;
+      --accent-text: #0e6e55;
+      --accent-line: #a16f0b;
+      --header-bg: #f8faf8;
+      --header-muted: #5a6b5d;
+      --text: #1a2420;
+      --text-soft: #3d4d47;
+      --bg: #fefefe;
+      --card-bg: #fafcfb;
+      --border: rgba(14, 110, 85, 0.12);
+      --shadow: 0 4px 20px rgba(14, 110, 85, 0.06);
+      --radius: 8px;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+    /* Skip link */
+    .skip-link {
+      position: fixed;
+      top: -100%;
+      left: 1rem;
+      z-index: 1000;
+      padding: 0.75rem 1.25rem;
+      background: var(--accent-title);
+      color: white;
+      text-decoration: none;
+      border-radius: var(--radius);
+      font-weight: 600;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* Nav */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(254, 254, 254, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--accent-title);
+    }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      padding: 0.5rem;
+      cursor: pointer;
+      color: var(--accent-title);
+    }
+    .nav-toggle svg { width: 24px; height: 24px; }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      color: var(--text-soft);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 0.35rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible {
+      color: var(--accent-title);
+      border-bottom-color: var(--accent-line);
+    }
+    @media (max-width: 640px) {
+      .nav-toggle { display: block; }
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 80%;
+        max-width: 280px;
+        height: 100vh;
+        background: var(--bg);
+        flex-direction: column;
+        padding: 4rem 1.5rem 1.5rem;
+        gap: 0;
+        box-shadow: -4px 0 24px rgba(0,0,0,0.08);
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+      }
+      .nav-links.is-open { transform: translateX(0); }
+      .nav-links li { border-bottom: 1px solid var(--border); }
+      .nav-links a { display: block; padding: 0.75rem 0; }
+    }
+
+    /* Header / Hero */
+    .hero {
+      background: var(--header-bg);
+      border-bottom: 3px solid var(--accent-line);
+      padding: 2rem 1.5rem 2.5rem;
+    }
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 1.5rem 2rem;
+      align-items: center;
+    }
+    .hero-photo {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      flex-shrink: 0;
+    }
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent-line);
+      box-shadow: var(--shadow);
+    }
+    .profile-pic-placeholder {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-title), #0d5c48);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 2.25rem;
+      font-weight: 700;
+      border: 4px solid var(--accent-line);
+      box-shadow: var(--shadow);
+    }
+    .hero-text h1 {
+      margin: 0 0 0.5rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 700;
+      color: var(--accent-title);
+      letter-spacing: 0.02em;
+    }
+    .hero-meta {
+      color: var(--header-muted);
+      font-size: 0.95rem;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+    }
+    .hero-meta a {
+      color: var(--accent-title);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .hero-meta a:hover { color: var(--accent-line); }
+    .hero-badges {
+      margin-top: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--text-soft);
+    }
+    .hero-qr {
+      text-align: center;
+    }
+    .hero-qr a {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--accent-title);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+    .hero-qr a:hover { text-decoration: underline; }
+    .qr-placeholder {
+      width: 72px;
+      height: 72px;
+      background: var(--card-bg);
+      border: 2px dashed var(--border);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      color: var(--header-muted);
+    }
+    @media (max-width: 640px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .profile-pic, .profile-pic-placeholder { margin: 0 auto; }
+      .hero-meta { justify-content: center; }
+      .hero-badges { text-align: center; }
+    }
+
+    /* Main content */
+    main { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .section {
+      margin-bottom: 2.5rem;
+      scroll-margin-top: 4rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-title);
+      margin: 0 0 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid var(--accent-line);
+      display: inline-block;
+    }
+    .profile-block {
+      font-size: 1rem;
+      color: var(--text-soft);
+      line-height: 1.7;
+    }
+
+    /* Competencias grid */
+    .competencies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .competency-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .competency-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      border-color: rgba(14, 110, 85, 0.2);
+    }
+    .competency-card strong {
+      color: var(--accent-title);
+      font-size: 0.9rem;
+    }
+    .competency-card p { margin: 0.35rem 0 0; font-size: 0.9rem; color: var(--text-soft); }
+
+    /* Experience */
+    .job {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .job:hover { border-color: rgba(14, 110, 85, 0.25); box-shadow: var(--shadow); }
+    .job-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .job-company { font-weight: 700; font-size: 1.1rem; color: var(--text); }
+    .job-date { font-size: 0.9rem; color: var(--header-muted); font-weight: 500; }
+    .job-role { font-style: italic; color: var(--text-soft); font-size: 0.95rem; margin: 0 0 0.75rem; }
+    .job-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      list-style: disc;
+    }
+    .job-list li {
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+      color: var(--text-soft);
+    }
+    .job-list li strong { color: var(--text); }
+
+    /* Education */
+    .edu-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .edu-item:hover { border-color: rgba(14, 110, 85, 0.2); }
+    .edu-title { font-weight: 700; color: var(--text); margin: 0 0 0.25rem; }
+    .edu-meta { font-size: 0.9rem; color: var(--header-muted); margin: 0 0 0.5rem; }
+    .edu-sub { font-style: italic; font-size: 0.9rem; color: var(--text-soft); margin: 0 0 0.5rem; }
+    .edu-list { margin: 0.5rem 0 0; padding-left: 1.25rem; font-size: 0.95rem; color: var(--text-soft); }
+    .edu-list li { margin-bottom: 0.25rem; }
+
+    /* Idiomas */
+    .lang-block {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+    }
+    .lang-block p { margin: 0 0 0.5rem; }
+    .lang-block p:last-child { margin-bottom: 0; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--header-muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--accent-title); text-decoration: none; }
+
+    /* Print */
+    @media print {
+      .nav-wrap, .skip-link, .nav-toggle, .hero-qr { display: none !important; }
+      .hero { padding: 1rem 0; }
+      .job, .competency-card, .edu-item, .lang-block { break-inside: avoid; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Ir al contenido</a>
+
+  <nav class="nav-wrap" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <span class="nav-logo">S. Vélez</span>
+      <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" id="navToggle">
+        <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#perfil">Perfil</a></li>
+        <li><a href="#competencias">Competencias</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#educacion">Educación</a></li>
+        <li><a href="#idiomas">Idiomas</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <!-- Use your photo: add mifoto2.png in same folder or set src path -->
+      <div class="hero-photo">
+        <img src="Gemini_Generated_Image_amw2jlamw2jlamw2.png" alt="Foto de Stefanny Vélez" class="profile-pic" width="120" height="120" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="profile-pic-placeholder" aria-hidden="true" style="display:none;">SV</div>
+      </div>
+      <div class="hero-text">
+        <h1>Stefanny Vélez</h1>
+        <p class="hero-meta">
+          <a href="tel:">📞 </a>
+          <span aria-hidden="true">|</span>
+          <a href="mailto:stefytriv@outlook.com">✉ stefytriv@outlook.com</a>
+        </p>
+        <p class="hero-meta">
+          <a href="https://linkedin.com/in/stefytriv/" target="_blank" rel="noopener">LinkedIn linkedin.com/in/stefytriv/</a>
+          <span aria-hidden="true">|</span>
+          <strong>NIE:</strong> 
+          <span aria-hidden="true">|</span>
+          <strong>NUSS:</strong> Activo
+        </p>
+        <p class="hero-badges">
+          Permiso de trabajo · Vehículo propio · Carnet B · Onda, Castellón
+        </p>
+      </div>
+      <div class="hero-qr">
+        <a href="https://linkedin.com/in/stefytriv/" target="_blank" rel="noopener">
+          <span class="qr-placeholder">CV digital</span>
+          <span>CV digital</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" id="perfil" aria-labelledby="title-perfil">
+      <h2 id="title-perfil" class="section-title">Perfil Profesional</h2>
+      <p class="profile-block">
+        Técnica en RRHH con más de 2 años de experiencia en sector industrial y logístico, especializada en gestión integral del ciclo de vida laboral, relaciones laborales y administración de personal. Experta en gestión administrativa de contratos, nóminas y documentación laboral; control y validación de registro horario; seguimiento y control de plantilla con análisis de ratios; gestión de personal externo y coordinación con proveedores; y administración de sistemas de RRHH y portales del empleado. Formación sólida en PRL con experiencia en gestión de EPIs, reconocimientos médicos y coordinación de formaciones obligatorias. Perfil proactivo con excelentes habilidades de comunicación y trabajo en equipo, orientado a procesos eficientes y cumplimiento normativo.
+      </p>
+    </section>
+
+    <section class="section" id="competencias" aria-labelledby="title-competencias">
+      <h2 id="title-competencias" class="section-title">Especialización y Competencias</h2>
+      <div class="competencies-grid">
+        <article class="competency-card">
+          <strong>Gestión de personal externo:</strong>
+          <p>Coordinación de incorporaciones, seguimiento de contratos, control de incidencias y comunicación continua con empresas de trabajo temporal y proveedores externos.</p>
+        </article>
+        <article class="competency-card">
+          <strong>Administración de nóminas:</strong>
+          <p>Gestión administrativa completa de nóminas, revisión de variables, altas, bajas y modificaciones contractuales; experiencia con sistemas de gestión de nóminas y ERPs de RRHH.</p>
+        </article>
+        <article class="competency-card">
+          <strong>Control de registro horario:</strong>
+          <p>Control y validación del sistema de fichaje, análisis de desviaciones, gestión de turnos y jornadas; seguimiento de ausencias y absentismo con reporting avanzado.</p>
+        </article>
+        <article class="competency-card">
+          <strong>Seguimiento y control de plantilla:</strong>
+          <p>Análisis de ratios de personal, identificación de necesidades operativas y planificación de recursos humanos; elaboración de informes y soporte en auditorías internas.</p>
+        </article>
+        <article class="competency-card">
+          <strong>Administración de sistemas RRHH:</strong>
+          <p>Gestión y supervisión de portales del empleado, actualización de datos y documentación, control de accesos y archivo de documentación laboral.</p>
+        </article>
+        <article class="competency-card">
+          <strong>PRL y gestión de EPIs:</strong>
+          <p>Gestión y entrega de EPIs, control de stock, cumplimiento normativo en prevención de riesgos laborales; coordinación de formaciones obligatorias y seguimiento de reconocimientos médicos.</p>
+        </article>
+        <article class="competency-card">
+          <strong>Relaciones Laborales:</strong>
+          <p>Tramitación de escritos, atención de consultas laborales y gestión de incidencias IT/AT (Delta/CoNTA); seguimiento de bajas y coordinación con mutuas colaboradoras.</p>
+        </article>
+        <article class="competency-card">
+          <strong>Herramientas:</strong>
+          <p>Microsoft Office (Excel avanzado), sistemas RED/Siltra, ERPs de RRHH y programas de gestión de nóminas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="experiencia" aria-labelledby="title-experiencia">
+      <h2 id="title-experiencia" class="section-title">Experiencia Profesional</h2>
+
+      <article class="job">
+        <div class="job-header">
+          <span class="job-company">SUPROVAL 1 SL</span>
+          <span class="job-date">Enero 2026 — Presente</span>
+        </div>
+        <p class="job-role">Técnico Senior en RRHH: Gestión de Personal y PRL</p>
+        <ul class="job-list">
+          <li><strong>Gestión administrativa de nóminas:</strong> Revisión de variables, gestión de altas, bajas y modificaciones contractuales; coordinación completa del proceso de nómina con seguimiento de incidencias y validación de datos.</li>
+          <li><strong>Control y validación de registro horario:</strong> Control del sistema de fichaje, análisis de desviaciones horarias, gestión de turnos y jornadas; supervisión de ausencias y absentismo con reporting avanzado y análisis de indicadores para toma de decisiones.</li>
+          <li><strong>Seguimiento y control de plantilla:</strong> Análisis de ratios de personal, identificación de necesidades operativas y planificación de recursos humanos; elaboración de informes básicos y soporte en auditorías internas.</li>
+          <li><strong>Gestión de personal externo y proveedores:</strong> Coordinación de incorporaciones, seguimiento de contratos y control de incidencias; comunicación continua con empresas de trabajo temporal, servicios externos y contratas; control de plazos y documentación.</li>
+          <li><strong>Administración de sistemas RRHH:</strong> Gestión y supervisión de sistemas de RRHH, actualización de datos y documentación laboral; archivo de documentación y control de accesos en portales del empleado.</li>
+          <li><strong>PRL y gestión de EPIs:</strong> Gestión y entrega de EPIs, control de stock y cumplimiento normativo en prevención de riesgos laborales; coordinación de formaciones obligatorias y seguimiento de reconocimientos médicos con mutuas colaboradoras.</li>
+          <li><strong>Relaciones Laborales:</strong> Gestión administrativa de incidencias IT/AT (Delta/CoNTA), tramitación de escritos con trabajadores, atención de consultas laborales y seguimiento de bajas; coordinación con mandos para resolución ágil.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-header">
+          <span class="job-company">SUPROVAL 1 SL</span>
+          <span class="job-date">2024 — Diciembre 2025</span>
+        </div>
+        <p class="job-role">Técnico Junior en RRHH: Gestión de Personal y PRL</p>
+        <ul class="job-list">
+          <li><strong>Apoyo en proceso de nómina:</strong> Revisión de variables, gestión de altas y bajas, y modificaciones contractuales; seguimiento administrativo de procesos de incorporación y salida con validación de documentación.</li>
+          <li><strong>Control de registro horario:</strong> Apoyo en control del sistema de fichaje y registro de ausencias; análisis de desviaciones, seguimiento de absentismo y coordinación con mandos para regularizaciones.</li>
+          <li><strong>Gestión de personal externo:</strong> Coordinación de incorporaciones y seguimiento de contratos con empresas de trabajo temporal; comunicación continua y control de incidencias con proveedores externos.</li>
+          <li><strong>Administración de sistemas RRHH:</strong> Apoyo en gestión de sistemas de RRHH, actualización de datos y documentación laboral; archivo de documentación y control de accesos.</li>
+          <li><strong>PRL y gestión de EPIs:</strong> Apoyo en gestión y entrega de EPIs, control de stock y cumplimiento normativo; coordinación con Mutuas Colaboradoras para reconocimientos médicos y seguimiento de formaciones obligatorias.</li>
+          <li><strong>Relaciones Laborales:</strong> Gestión administrativa de partes IT/AT (Delta/CoNTA), seguimiento de bajas por enfermedad común y apoyo en tramitación de escritos y consultas laborales.</li>
+          <li><strong>Soporte administrativo RRHH:</strong> Elaboración de informes básicos, archivo de documentación laboral y soporte en auditorías internas; coordinación con áreas operativas en entorno industrial.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-header">
+          <span class="job-company">BANCO BOLIVARIANO C.A.</span>
+          <span class="job-date">2017 — 2024</span>
+        </div>
+        <p class="job-role">Asesoría Comercial y Gestión Operativa (Banca de Personas)</p>
+        <ul class="job-list">
+          <li><strong>Gestión de procesos e incidencias:</strong> Coordinación de resolución de incidencias operativas y estandarización de procedimientos para asegurar cumplimiento y calidad.</li>
+          <li><strong>Comunicación y orientación al cliente interno/externo:</strong> Interlocución efectiva, seguimiento de casos y mejora de experiencia, con reconocimiento por Excelencia de Servicio (ISC).</li>
+          <li><strong>Formación y estandarización:</strong> Participación en onboarding de nuevos ingresos y actualización de manuales/procedimientos operativos.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section" id="educacion" aria-labelledby="title-educacion">
+      <h2 id="title-educacion" class="section-title">Educación</h2>
+
+      <article class="edu-item">
+        <h3 class="edu-title">Máster en Psicología del Trabajo, de las Organizaciones y RRHH</h3>
+        <p class="edu-meta">Universitat Jaume I | Castellón | 2025</p>
+        <p class="edu-sub">Orientación Profesional — 60 créditos ECTS</p>
+        <ul class="edu-list">
+          <li><strong>Áreas de Especialización:</strong> Relaciones Laborales, Psicología de RRHH, Técnicas de Gestión de RRHH, Salud Ocupacional y PRL, Cambio Organizacional, Gestión de Calidad.</li>
+          <li><strong>Componentes Prácticos:</strong> Prácticas Externas (8 ECTS) y Trabajo de Final de Máster (12 ECTS).</li>
+        </ul>
+      </article>
+
+      <article class="edu-item">
+        <h3 class="edu-title">Licenciatura en Negocios Internacionales</h3>
+        <p class="edu-meta">Universidad Internacional del Ecuador | 2021</p>
+        <p class="edu-sub">Powered by Arizona State University</p>
+        <ul class="edu-list">
+          <li><strong>Áreas de Estudio:</strong> Negocios Globales, Administración y Marketing Internacional, Logística y Cadena de Suministro, Negociación Internacional, Big Data aplicado a negocios.</li>
+        </ul>
+      </article>
+
+      <article class="edu-item">
+        <h3 class="edu-title">Bachiller General Unificado en Ciencias</h3>
+        <p class="edu-meta">Unidad Educativa Steiner Int. | 2017</p>
+      </article>
+    </section>
+
+    <section class="section" id="idiomas" aria-labelledby="title-idiomas">
+      <h2 id="title-idiomas" class="section-title">Idiomas y Certificaciones</h2>
+      <div class="lang-block">
+        <p><strong>Idiomas:</strong> Español (Nativo), Inglés (B1 - Centro Ecuatoriano Norteamericano), Francés (A2 - DELF).</p>
+        <p><strong>Formación Adicional:</strong> Certificación en Ética Profesional (UJI). Formación continua en PRL y normativa de seguridad y salud laboral. Experiencia con sistemas de gestión de nóminas y ERPs de RRHH.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="https://linkedin.com/in/stefytriv/" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:stefytriv@outlook.com">stefytriv@outlook.com</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('navToggle');
+      var links = document.getElementById('navLinks');
+      if (toggle && links) {
+        toggle.addEventListener('click', function () {
+          var open = links.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', open);
+          toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+        });
+        links.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            if (window.innerWidth <= 640) links.classList.remove('is-open');
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
