@@ -116,6 +116,7 @@
         width: 80%;
         max-width: 280px;
         height: 100vh;
+        height: 100dvh;
         background: var(--bg);
         flex-direction: column;
         padding: 4rem 1.5rem 1.5rem;
@@ -123,6 +124,9 @@
         box-shadow: -4px 0 24px rgba(0,0,0,0.08);
         transform: translateX(100%);
         transition: transform 0.3s ease;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        z-index: 99;
       }
       .nav-links.is-open { transform: translateX(0); }
       .nav-links li { border-bottom: 1px solid var(--border); }
@@ -553,10 +557,16 @@
           var open = links.classList.toggle('is-open');
           toggle.setAttribute('aria-expanded', open);
           toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+          document.body.style.overflow = open && window.innerWidth <= 640 ? 'hidden' : '';
         });
         links.querySelectorAll('a').forEach(function (a) {
           a.addEventListener('click', function () {
-            if (window.innerWidth <= 640) links.classList.remove('is-open');
+            if (window.innerWidth <= 640) {
+              links.classList.remove('is-open');
+              toggle.setAttribute('aria-expanded', 'false');
+              toggle.setAttribute('aria-label', 'Abrir menú');
+              document.body.style.overflow = '';
+            }
           });
         });
       }
@@ -568,37 +578,28 @@
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
-      AOS.init({ duration: 700, once: true, easing: 'ease-out-cubic' });
+      var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion) {
+        AOS.init({ duration: 600, once: true, easing: 'ease-out-cubic', offset: 24 });
 
-      gsap.from('.nav-logo', { y: -16, opacity: 0, duration: 0.6 });
-      gsap.from('.hero-photo', { scale: 0.92, opacity: 0, duration: 0.8, delay: 0.08 });
-      gsap.from('.hero-text h1', { y: 8, opacity: 0, duration: 0.8, delay: 0.12 });
-      gsap.from('.hero-meta, .hero-badges', { y: 6, opacity: 0, duration: 0.7, stagger: 0.06, delay: 0.18 });
-
-      // Attach AOS reveal to common blocks
-      document.querySelectorAll('.job, .competency-card, .edu-item, .lang-block, .section').forEach(function(el, i) {
-        el.setAttribute('data-aos', 'fade-up');
-        el.setAttribute('data-aos-delay', String(i * 40));
-      });
-
-      var navToggle = document.getElementById('navToggle');
-      if (navToggle) {
-        navToggle.addEventListener('click', function() {
-          var links = document.getElementById('navLinks');
-          links.classList.toggle('is-open');
-          if (links.classList.contains('is-open')) {
-            gsap.fromTo(links, { x: '100%' }, { x: 0, duration: 0.36, ease: 'power2.out' });
-          } else {
-            gsap.to(links, { x: '100%', duration: 0.28, ease: 'power2.in' });
-          }
-        });
+        gsap.from('.nav-logo', { y: -16, opacity: 0, duration: 0.5 });
+        gsap.from('.hero-photo', { scale: 0.96, opacity: 0, duration: 0.6, delay: 0.06 });
+        gsap.from('.hero-text h1', { y: 6, opacity: 0, duration: 0.6, delay: 0.1 });
+        gsap.from('.hero-meta, .hero-badges', { y: 4, opacity: 0, duration: 0.5, stagger: 0.05, delay: 0.14 });
       }
 
-      var pic = document.querySelector('.profile-pic');
-      if (pic) {
-        pic.style.transformOrigin = '50% 50%';
-        pic.addEventListener('mouseenter', function() { gsap.to(pic, { scale: 1.03, rotation: 0.6, duration: 0.28 }); });
-        pic.addEventListener('mouseleave', function() { gsap.to(pic, { scale: 1, rotation: 0, duration: 0.36 }); });
+      // AOS only on content cards (not sections) with capped delay for mobile
+      document.querySelectorAll('.job, .competency-card, .edu-item, .lang-block').forEach(function(el, i) {
+        el.setAttribute('data-aos', 'fade-up');
+        el.setAttribute('data-aos-delay', String(Math.min(i * 50, 250)));
+      });
+
+      // Photo hover on container so it works with image or placeholder
+      var photoBlock = document.querySelector('.hero-photo');
+      if (photoBlock && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        photoBlock.style.transformOrigin = '50% 50%';
+        photoBlock.addEventListener('mouseenter', function() { gsap.to(photoBlock, { scale: 1.04, duration: 0.25 }); });
+        photoBlock.addEventListener('mouseleave', function() { gsap.to(photoBlock, { scale: 1, duration: 0.3 }); });
       }
     });
   </script>
